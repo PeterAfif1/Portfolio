@@ -997,7 +997,12 @@ function Footer() {
       }}
     >
       <span>Peter Afif © 2026</span>
-      <span>Cal State Fullerton · B.S. Computer Science, 2026 · GPA 3.6</span>
+      <span>
+        Cal State Fullerton ·{" "}
+        <span style={{ whiteSpace: "nowrap" }}>
+          B.S. Computer Science, 2026 · GPA 3.6
+        </span>
+      </span>
     </footer>
   );
 }
