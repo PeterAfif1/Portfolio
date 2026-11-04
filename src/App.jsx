@@ -207,7 +207,8 @@ function Hero() {
       >
         Computer Science graduate from Cal State Fullerton building full-stack
         and AI-powered apps across web, iOS, and backend, from LLM agents with
-        evals and CI gates to an iOS app on the App Store. Outside of code, I'm
+        evals and CI gates to an iOS app on the App Store and highly available
+        deployments on AWS. Outside of code, I'm
         a drummer and violinist with 20K+ followers across TikTok, Instagram,
         and YouTube, and I've taught drums for seven years. Currently looking
         for software engineering roles in full-stack and AI.
@@ -304,7 +305,7 @@ function Backbeat() {
     },
     {
       label: "Practice analytics",
-      text: "BPM tracking, streaks, and a 28-day activity heatmap to show you're getting faster.",
+      text: "BPM tracking, streaks, and a 28-day activity heatmap to show you're getting faster, synced to your account with Sign in with Apple, Google Sign-In, or email.",
     },
   ];
 
@@ -537,7 +538,7 @@ function Work() {
     {
       title: "Foreman",
       description:
-        "AI intake system for contractors that turns messy emails, texts, and call notes into structured leads, with a tool-calling chat agent, reply drafts, and RAG estimates from past quotes. Cut extraction hallucinations from 5.9% to 1.4% (97.3% field accuracy) by moving date math and name checks from the prompt into code, with eval suites and a CI gate that fails the build on regressions. Stress-tested the agent against 26 simulated customers and 8 adversarial attacks: 0 lost leads, 24/24 attacks blocked.",
+        "AI intake system for contractors that turns messy emails, texts, and call notes into structured leads, with a tool-calling chat agent, reply drafts, and RAG estimates from past quotes. Cut extraction hallucinations from 5.9% to 1.4% (97.3% field accuracy) by moving date math and name checks from the prompt into code, with eval suites and a CI gate that fails the build on regressions. Stress-tested the agent against 26 simulated customers and 8 adversarial attacks, caught a version that cut hallucinations but dropped real customers, and fixed it with code rules: 0 lost leads, 24/24 attacks blocked.",
       tags: [
         "Python",
         "FastAPI",
@@ -618,18 +619,18 @@ function Experience() {
       location: "Beirut, Lebanon",
       dates: "Oct 2026 – Present",
       points: [
-        "Completing a structured consultant training track covering IT infrastructure, cloud, and containerization (Docker), preparing for client-facing technical work.",
-        "Deployed a highly available Dockerized web app on AWS across two Availability Zones behind an Application Load Balancer, verified by a live failover test; built an NGINX reverse proxy with SSL over private subnets.",
+        "Deployed a highly available 3-tier web app on AWS (ALB, Auto Scaling EC2, RDS Oracle, S3, Route 53, CloudWatch) across 2 Availability Zones, with servers and the database in private subnets.",
+        "Load tested with JMeter (2M+ requests, 0% errors), fixed new servers that failed health checks under load, and verified self-healing, scaling from 2 to 4 servers, and a full database restore from backup.",
       ],
     },
     {
-      title: "Music Instructor",
+      title: "Drum Instructor",
       company: "McCormick Music, Kidz Rock, Drum Path",
       location: "Orange County, CA",
       dates: "2019 – Present",
       points: [
-        "Taught drums to 50+ students over seven years, adapting lessons to different ages, goals, and skill levels.",
-        "Explained complex rhythms in clear, practical terms, helping students build confidence and make steady progress.",
+        "Taught drums to 50+ students of all ages and skill levels over seven years, across three music schools.",
+        "Broke complex rhythms down into simple, practical steps, adapting each lesson to the student's goals and pace.",
       ],
     },
   ];
@@ -989,12 +990,14 @@ function Footer() {
         padding: "2rem",
         display: "flex",
         justifyContent: "space-between",
+        flexWrap: "wrap",
+        gap: "0.5rem 1rem",
         color: "#333",
         fontSize: "0.8rem",
       }}
     >
       <span>Peter Afif © 2026</span>
-      <span>Cal State Fullerton · CS</span>
+      <span>Cal State Fullerton · B.S. Computer Science, 2026 · GPA 3.6</span>
     </footer>
   );
 }
