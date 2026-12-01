@@ -399,10 +399,14 @@ function Backbeat() {
               marginBottom: "2rem",
             }}
           >
-            An iOS app that helps drummers create, practice, and track grooves
-            and rudiments in one place. I designed and built it end to end,
-            beta tested it on real devices through TestFlight, and shipped
-            version 1.0 to the App Store.
+            iOS app on the App Store for drummers, with a 16-step sequencer
+            that synthesizes drum sounds in real time using AVAudioEngine. AI
+            groove generator (Gemini 2.5 Flash) turns text prompts into
+            playable drum patterns, with a server-side cap of 10
+            generations/user/month to control cost. Practice tracking (BPM
+            history, streaks, a 28-day heatmap) and login with JWT, Google
+            Sign-In, and Sign in with Apple, backed by a Node.js and
+            PostgreSQL API.
           </p>
 
           <div
@@ -538,22 +542,22 @@ function Work() {
     {
       title: "Foreman",
       description:
-        "AI intake system for contractors that turns messy emails, texts, and call notes into structured leads, with a tool-calling chat agent, reply drafts, and RAG estimates from past quotes. Cut extraction hallucinations from 5.9% to 1.4% (97.3% field accuracy) by moving date math and name checks from the prompt into code, with eval suites and a CI gate that fails the build on regressions. Stress-tested the agent against 26 simulated customers and 8 adversarial attacks, caught a version that cut hallucinations but dropped real customers, and fixed it with code rules: 0 lost leads, 24/24 attacks blocked.",
+        "AI job app for contractors that turns messy emails, texts, and call notes into structured leads, drafts replies, and estimates job costs with RAG over past quotes. Cut hallucinations from 5.9% to 1.4% by moving date and name logic into code, gated by CI evals, and tested the chat agent on 26 AI-simulated customers and 24 tries to make it quote prices or leak its prompt (none worked). Built two-way QuickBooks Online sync for customers, estimates, invoices, and payments using OAuth 2.0, signed webhooks, and an outbox queue with retries, so no change is lost during an outage. Deployed with Docker on Render.",
       tags: [
         "Python",
         "FastAPI",
         "React",
+        "TypeScript",
         "OpenAI API",
-        "RAG",
+        "QuickBooks API",
         "Docker",
-        "GitHub Actions",
       ],
       link: "https://github.com/PeterAfif1/foreman",
     },
     {
       title: "JobAgent",
       description:
-        "AI agent that scores resume-to-job fit from 0–100, finds skill gaps, and rewrites weak bullets. A five-node LangGraph workflow rewrites and re-scores until it hits a target fit score or iteration cap, using GPT-4o for rewrites and GPT-4o-mini for repeated scoring to control API cost. Streams workflow steps over Server-Sent Events with in-browser PDF parsing and per-pass score updates; deployed on Render.",
+        "AI agent that scores resume-to-job fit (0-100), finds skill gaps, and rewrites weak bullets, deployed on Render with live progress streamed over Server-Sent Events. A LangGraph loop rewrites and re-scores until it hits a target score, using GPT-4o for rewrites and GPT-4o-mini for scoring to cut API cost.",
       tags: ["Python", "LangGraph", "FastAPI", "React", "OpenAI API", "SSE"],
       link: "https://jobagent-x8qe.onrender.com",
     },
@@ -614,23 +618,23 @@ function Work() {
 function Experience() {
   const roles = [
     {
-      title: "Technical Consultant Intern",
+      title: "Technical Analyst Intern",
       company: "TECHVITIS",
       location: "Beirut, Lebanon",
-      dates: "Oct 2026 – Present",
+      dates: "Oct 2026 – Nov 2026",
       points: [
-        "Deployed a highly available 3-tier web app on AWS (ALB, Auto Scaling EC2, RDS Oracle, S3, Route 53, CloudWatch) across 2 Availability Zones, with servers and the database in private subnets.",
-        "Load tested with JMeter (2M+ requests, 0% errors), fixed new servers that failed health checks under load, and verified self-healing, scaling from 2 to 4 servers, and a full database restore from backup.",
+        "Designed and deployed a highly available 3-tier web app on AWS (VPC, ALB, Auto Scaling EC2, RDS, S3, Route 53) across 2 Availability Zones, isolating the app servers and database in private subnets.",
+        "Load tested with JMeter at 3,300+ requests/sec (2M+ requests, 0% errors) and verified auto scaling from 2 to 4 EC2 instances and back.",
+        "Built backup and recovery for Oracle (point-in-time recovery, snapshots, Data Pump exports to S3 through a least-privilege IAM role), verified it with a full restore, and added CloudWatch alarms and a dashboard.",
       ],
     },
     {
       title: "Drum Instructor",
       company: "McCormick Music, Kidz Rock, Drum Path",
       location: "Orange County, CA",
-      dates: "2019 – Present",
+      dates: "2019 – 2026",
       points: [
-        "Taught drums to 50+ students of all ages and skill levels over seven years, across three music schools.",
-        "Broke complex rhythms down into simple, practical steps, adapting each lesson to the student's goals and pace.",
+        "Taught drums to 50+ students across three music schools, breaking complex rhythms into simple steps adapted to each student's goals and pace.",
       ],
     },
   ];
